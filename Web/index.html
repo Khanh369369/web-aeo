@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshFruit - Cửa Hàng Trái Cây Sạch Tối Ưu AEO & AIEO</title>
+    <!-- Sử dụng Tailwind CSS để giao diện hiện đại và đẹp mắt -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- ========================================================================= -->
+    <!-- [KỸ THUẬT AIEO]: Schema Markup (JSON-LD) cho Product và FAQ để AI dễ quét -->
+    <!-- ========================================================================= -->
+    <script type="application/ld+json" id="schema-data">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://freshfruit-example.onrender.com/#store",
+          "name": "FreshFruit - Trái Cây Sạch",
+          "description": "Cửa hàng cung cấp trái cây sạch nội địa và nhập khẩu uy tín.",
+          "telephone": "0901234567",
+          "priceRange": "$$"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://freshfruit-example.onrender.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Phí vận chuyển giao hàng tận nơi là bao nhiêu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Phí vận chuyển đồng giá là 30.000 VNĐ cho mọi đơn hàng nội thành. Đơn hàng mua trái cây từ 500.000 VNĐ trở lên được miễn phí vận chuyển hoàn toàn."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Trái cây của FreshFruit có nguồn gốc từ đâu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Trái cây tại cửa hàng 100% có nguồn gốc xuất xứ rõ ràng. Gồm trái cây đạt chuẩn VietGAP/GlobalGAP từ các nhà vườn Việt Nam và trái cây nhập khẩu chính ngạch từ Mỹ, Úc, New Zealand."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        /* CSS hỗ trợ tính năng làm nổi bật trực quan các kỹ thuật tối ưu */
+        .tech-highlight-aeo {
+            border: 3px dashed #ef4444 !important;
+            position: relative;
+        }
+        .tech-highlight-aeo::before {
+            content: "KỸ THUẬT AEO (Tối ưu phản hồi nhanh)";
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 50;
+        }
+        .tech-highlight-aieo {
+            border: 3px dashed #10b981 !important;
+            position: relative;
+        }
+        .tech-highlight-aieo::before {
+            content: "KỸ THUẬT AIEO (Tối ưu công cụ AI)";
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: #10b981;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-height-screen">
+
+    <!-- Thanh thông báo chế độ học tập (Rất hữu ích để báo cáo bài tập) -->
+    <div class="bg-amber-500 text-white py-3 px-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p class="font-medium text-sm sm:text-base text-center sm:text-left">
+                <i class="fa-solid fa-graduation-cap mr-2"></i>
+                Học viên muốn kiểm tra cách áp dụng <strong>AEO & AIEO</strong>? Hãy bật chế độ trực quan bên cạnh!
+            </p>
+            <button onclick="toggleHighlights()" class="bg-white text-slate-900 hover:bg-slate-100 font-bold px-4 py-2 rounded-full text-xs shadow-sm transition-all flex items-center gap-2 border-2 border-amber-600">
+                <i class="fa-solid fa-eye text-amber-600"></i>
+                <span id="btn-toggle-text">Bật Chú Thích Kỹ Thuật</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header & Hero Section -->
+    <header class="bg-white border-b border-slate-200 py-6 px-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    <i class="fa-solid fa-lemon"></i>
+                </div>
+                <span class="text-xl font-extrabold text-emerald-700 tracking-tight">FreshFruit Shop</span>
+            </div>
+            <div class="text-slate-500 text-sm hidden md:block">
+                Sạch - Lành - Tối ưu công nghệ thông minh
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Giới thiệu phần tính toán & mua bán -->
+        <div class="mb-10 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">Tính Toán Mua Bán Trái Cây Sạch</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto">Chọn mua từ 5 loại trái cây tươi ngon dưới đây. Hệ thống tính toán chi tiết sẽ tự động xuất hóa đơn tạm tính theo thời gian thực.</p>
+        </div>
+
+        <!-- Layout chính: Sản phẩm trái cây & Bảng tính tiền -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            
+            <!-- Cột trái: Danh sách 5 loại sản phẩm trái cây -->
+            <div class="lg:col-span-2 space-y-4">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-basket-shopping text-emerald-600"></i> Danh Sách Sản Phẩm
+                </h2>
+                
+                <!-- ID Trái cây 1: Táo Envy -->
+                <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow transition-all flex justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center text-red-600 text-3xl font-bold">🍎</div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base md:text-lg">Táo Envy Nhập Khẩu</h3>
+                            <p class="text-sm text-slate-500">Giòn ngọt, thơm dịu nguyên bản</p>
+                            <span class="text-emerald-700 font-bold text-sm md:text-base"><span class="price-val" data-price="120000">120.000</span> đ/kg</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('envy', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
+                        <input type="number" id="qty-envy" value="0" min="0" onchange="calculateTotal()" class="w-12 text-center font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-md py-1">
+                        <button onclick="changeQty('envy', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- ID Trái cây 2: Nho Mẫu Đơn -->
+                <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow transition-all flex justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center text-emerald-600 text-3xl font-bold">🍇</div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base md:text-lg">Nho Mẫu Đơn Shine Muscat</h3>
+                            <p class="text-sm text-slate-500">Trái to, mọng nước, thơm mùi sữa</p>
+                            <span class="text-emerald-700 font-bold text-sm md:text-base"><span class="price-val" data-price="350000">350.000</span> đ/kg</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('grape', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
+                        <input type="number" id="qty-grape" value="0" min="0" onchange="calculateTotal()" class="w-12 text-center font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-md py-1">
+                        <button onclick="changeQty('grape', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- ID Trái cây 3: Dâu Tây Đà Lạt -->
+                <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow transition-all flex justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-rose-100 rounded-lg flex items-center justify-center text-rose-600 text-3xl font-bold">🍓</div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base md:text-lg">Dâu Tây Đà Lạt VietGAP</h3>
+                            <p class="text-sm text-slate-500">Màu đỏ bắt mắt, chua ngọt hài hòa</p>
+                            <span class="text-emerald-700 font-bold text-sm md:text-base"><span class="price-val" data-price="200000">200.000</span> đ/hộp</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('strawberry', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
+                        <input type="number" id="qty-strawberry" value="0" min="0" onchange="calculateTotal()" class="w-12 text-center font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-md py-1">
+                        <button onclick="changeQty('strawberry', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- ID Trái cây 4: Cam Sành -->
+                <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow transition-all flex justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 text-3xl font-bold">🍊</div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base md:text-lg">Cam Sành Miền Tây</h3>
+                            <p class="text-sm text-slate-500">Nhiều nước, bổ sung Vitamin C tự nhiên</p>
+                            <span class="text-emerald-700 font-bold text-sm md:text-base"><span class="price-val" data-price="40000">40.000</span> đ/kg</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('orange', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
+                        <input type="number" id="qty-orange" value="0" min="0" onchange="calculateTotal()" class="w-12 text-center font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-md py-1">
+                        <button onclick="changeQty('orange', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- ID Trái cây 5: Xoài Cát Hòa Lộc -->
+                <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow transition-all flex justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-600 text-3xl font-bold">🥭</div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base md:text-lg">Xoài Cát Hòa Lộc</h3>
+                            <p class="text-sm text-slate-500">Thơm nồng, ngọt lịm đặc sản nổi tiếng</p>
+                            <span class="text-emerald-700 font-bold text-sm md:text-base"><span class="price-val" data-price="80000">80.000</span> đ/kg</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('mango', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
+                        <input type="number" id="qty-mango" value="0" min="0" onchange="calculateTotal()" class="w-12 text-center font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-md py-1">
+                        <button onclick="changeQty('mango', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Bảng thống kê tính toán và xuất đơn hàng -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 h-fit">
+                <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator text-emerald-600"></i> Hóa Đơn Chi Tiết
+                </h2>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="flex justify-between items-center text-slate-600">
+                        <span>Tiền hàng trái cây:</span>
+                        <span id="subtotal" class="font-bold text-slate-800">0 đ</span>
+                    </div>
+                    <div class="flex justify-between items-center text-slate-600">
+                        <span>Phí giao hàng:</span>
+                        <span id="shipping" class="font-bold text-slate-800">0 đ</span>
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-800 px-3 py-2 rounded-lg text-xs font-medium hidden" id="free-shipping-note">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Miễn phí vận chuyển cho đơn hàng từ 500.000 đ!
+                    </div>
+                    <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-slate-900 font-extrabold text-lg">
+                        <span>Tổng hóa đơn:</span>
+                        <span id="grandtotal" class="text-emerald-700">0 đ</span>
+                    </div>
+                </div>
+                
+                <button onclick="checkoutMock()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check"></i> Xác Nhận Mua Hàng
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PHẦN 2: KHU VỰC CHỨNG MINH KỸ THUẬT AEO (Có thể bật Highlight trực quan) -->
+        <!-- ========================================================================= -->
+        <section id="aeo-area" class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm mb-12 transition-all">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Thông Tin Trợ Giúp & Vận Chuyển</h2>
+            <p class="text-slate-500 mb-6 text-sm">Các câu hỏi chuẩn định dạng AEO (Ngắn gọn dưới 60 từ, nhắm thẳng câu trả lời và số liệu cụ thể).</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- FAQ Item 1 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 faq-box">
+                    <h3 class="font-bold text-slate-800 text-base md:text-lg mb-2 flex items-start gap-2">
+                        <span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded mt-1">H3 Tag</span>
+                        Phí vận chuyển giao hàng tận nơi là bao nhiêu?
+                    </h3>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                        Phí vận chuyển đồng giá là <strong>30.000 VNĐ</strong> cho mọi đơn hàng nội thành. Đơn hàng mua trái cây từ <strong>500.000 VNĐ</strong> trở lên được miễn phí vận chuyển hoàn toàn.
+                    </p>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 faq-box">
+                    <h3 class="font-bold text-slate-800 text-base md:text-lg mb-2 flex items-start gap-2">
+                        <span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded mt-1">H3 Tag</span>
+                        Trái cây của FreshFruit có nguồn gốc từ đâu?
+                    </h3>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                        Trái cây tại cửa hàng 100% có nguồn gốc xuất xứ rõ ràng. Gồm trái cây đạt chuẩn <strong>VietGAP/GlobalGAP</strong> từ các nhà vườn Việt Nam và trái cây nhập khẩu chính ngạch từ Mỹ, Úc, New Zealand.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- PHẦN 3: KHU VỰC TRỰC QUAN HÓA AIEO (Hiển thị Schema chuẩn JSON-LD cho AI) -->
+        <!-- ========================================================================= -->
+        <section id="aieo-area" class="bg-slate-900 rounded-2xl p-6 md:p-8 text-slate-300 shadow-inner mb-8 transition-all relative">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-6">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-robot text-emerald-400"></i> Hậu Trường AIEO (Bản hiển thị trực quan)
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-400">Đây là các thông số Meta Schema JSON-LD đang được nhúng ngầm dưới mã nguồn để chatbot AI đọc nhanh chóng:</p>
+                </div>
+                <span class="bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-mono px-3 py-1 rounded-full">JSON-LD Format</span>
+            </div>
+            
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 overflow-x-auto">
+                <pre class="text-xs md:text-sm font-mono text-emerald-400 leading-relaxed"><code id="schema-code-preview"></code></pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="mb-2">&copy; 2026 FreshFruit Shop. Tất cả thông tin tối ưu hoá đều phục vụ học tập.</p>
+            <p class="text-xs">Được phát triển với cấu trúc hỗ trợ phân tích robot tự động (AEO & AIEO).</p>
+        </div>
+    </footer>
+
+    <!-- Tập lệnh xử lý tính tiền và chế độ hiển thị -->
+    <script>
+        // Hệ thống dữ liệu giá tiền
+        const prices = {
+            envy: 120000,
+            grape: 350000,
+            strawberry: 200000,
+            orange: 40000,
+            mango: 80000
+        };
+
+        // Hàm thay đổi số lượng bằng nút bấm
+        function changeQty(productId, direction) {
+            const input = document.getElementById(`qty-${productId}`);
+            let currentValue = parseInt(input.value) || 0;
+            let newValue = currentValue + direction;
+            if (newValue < 0) newValue = 0;
+            input.value = newValue;
+            calculateTotal();
+        }
+
+        // Hàm tính toán chi phí theo thời gian thực
+        function calculateTotal() {
+            let totalProductCost = 0;
+            
+            // Lấy giá trị tính toán từ tất cả 5 loại quả
+            for (let product in prices) {
+                const qty = parseInt(document.getElementById(`qty-${product}`).value) || 0;
+                totalProductCost += qty * prices[product];
+            }
+
+            // Định phí giao hàng là 30.000 đ, Free nếu đơn hàng >= 500.000 đ
+            let shippingFee = 0;
+            const freeShippingNote = document.getElementById("free-shipping-note");
+            
+            if (totalProductCost === 0) {
+                shippingFee = 0;
+                freeShippingNote.classList.add("hidden");
+            } else if (totalProductCost >= 500000) {
+                shippingFee = 0;
+                freeShippingNote.classList.remove("hidden");
+            } else {
+                shippingFee = 30000;
+                freeShippingNote.classList.add("hidden");
+            }
+
+            const grandTotal = totalProductCost + shippingFee;
+
+            // Hiển thị kết quả lên giao diện dạng Việt Nam Đồng (VND)
+            document.getElementById("subtotal").innerText = totalProductCost.toLocaleString('vi-VN') + " đ";
+            document.getElementById("shipping").innerText = shippingFee.toLocaleString('vi-VN') + " đ";
+            document.getElementById("grandtotal").innerText = grandTotal.toLocaleString('vi-VN') + " đ";
+        }
+
+        // Xác nhận mua hàng ảo
+        function checkoutMock() {
+            let total = parseInt(document.getElementById("subtotal").innerText.replace(/[.\sđ]/g, '')) || 0;
+            if (total === 0) {
+                alert("Bạn chưa chọn số lượng cho bất kì loại trái cây nào!");
+            } else {
+                alert("Đặt đơn hàng mô phỏng thành công! Hệ thống đã tính toán hóa đơn chính xác.");
+            }
+        }
+
+        // Hàm bật/tắt hiển thị đánh dấu giải thích kỹ thuật
+        let activeHighlights = false;
+        function toggleHighlights() {
+            activeHighlights = !activeHighlights;
+            
+            const aeoSection = document.getElementById("aeo-area");
+            const aieoSection = document.getElementById("aieo-area");
+            const btnText = document.getElementById("btn-toggle-text");
+
+            if (activeHighlights) {
+                aeoSection.classList.add("tech-highlight-aeo");
+                aieoSection.classList.add("tech-highlight-aieo");
+                btnText.innerText = "Tắt Chú Thích Kỹ Thuật";
+                
+                // Cuộn xuống khu vực thông tin hướng dẫn
+                aeoSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                aeoSection.classList.remove("tech-highlight-aeo");
+                aieoSection.classList.remove("tech-highlight-aieo");
+                btnText.innerText = "Bật Chú Thích Kỹ Thuật";
+            }
+        }
+
+        // Đồng bộ đoạn text của thẻ Script JSON-LD để hiển thị lên bảng "AI Scanner"
+        window.onload = function() {
+            const schemaCode = document.getElementById("schema-data").innerHTML;
+            document.getElementById("schema-code-preview").innerText = schemaCode.trim();
+        };
+    </script>
+</body>
+</html>
+```eof
+
+### Giải thích cách chứng minh các kỹ thuật khi thuyết trình bài tập:
+
+1. **Về tính toán cụ thể:** Khi bạn tăng/giảm khối lượng của bất kỳ loại quả nào trong số **5 loại trái cây** (Táo, Nho, Dâu, Cam, Xoài), hệ thống JavaScript sẽ tự động kiểm tra xem đơn hàng đã vượt quá hạn mức `500.000 VNĐ` hay chưa để quyết định miễn phí ship `30.000 VNĐ` và xuất hóa đơn chính xác.
+2. **Khi nộp bài/Trình bày:** Hãy bấm nút **"Bật Chú Thích Kỹ Thuật"** ở ngay đầu trang:
+   * **Vùng khoanh đỏ (AEO):** Chứng minh cho người chấm thấy cách bạn thiết lập tiêu đề thẻ `H3` rõ ràng cùng câu trả lời chứa số liệu cụ thể (như *30.000 VNĐ, 500.000 VNĐ, chuẩn VietGAP*) có độ dài dưới 60 từ.
+   * **Vùng khoanh xanh lá (AIEO):** Hiển thị khối mã dữ liệu có cấu trúc `Schema` (JSON-LD) đã viết sẵn để robot AI và công cụ thu thập của ChatGPT/Gemini có thể nạp dữ liệu cửa hàng nhanh nhất mà không cần đoán nội dung thô.
